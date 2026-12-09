@@ -1,0 +1,23 @@
+host = "0.0.0.0"
+port = 3000
+base_url = ""
+trust_proxy = false
+data_dir = "data"
+max_file_mb = 50
+max_text_kb = 512
+ai_max_kb = 64
+ai_scan_mb = 10
+rate_limit_per_hour = 60
+default_expiry_hours = 24
+max_expiry_hours = 720
+
+# "local" keeps files on disk only, "github" also mirrors them (encrypted) to a GitHub repo
+storage = "github"
+github_owner = "Zoder-Studio"
+github_repo = "clouder-data"
+github_branch = "main"
+github_max_file_mb = 25
+
+# Built-in HTTPS, leave empty to serve plain HTTP
+tls_cert = ""
+tls_key = ""
