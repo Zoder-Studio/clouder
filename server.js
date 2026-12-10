@@ -138,7 +138,7 @@ function ghQueue(fn) {
 }
 
 async function ghFetch(method, apiPath, body, accept) {
-  const payload = body ? JSON.stringify(body) : undefined;
+  const payload = body ? (typeof body === "string" ? body : JSON.stringify(body)) : undefined;
   for (let attempt = 0; attempt < 4; attempt++) {
     const res = await fetch("https://api.github.com" + apiPath, {
       method,
@@ -164,9 +164,12 @@ async function ghFetch(method, apiPath, body, accept) {
 }
 
 async function ghPut(repoPath, buf, message, sha) {
-  const body = { message, content: buf.toString("base64"), branch: cfg.github_branch };
-  if (sha) body.sha = sha;
-  const res = await ghFetch("PUT", ghBase + "/contents/" + repoPath, body);
+  const payload =
+    '{"message":' + JSON.stringify(message) +
+    ',"branch":' + JSON.stringify(cfg.github_branch) +
+    (sha ? ',"sha":' + JSON.stringify(sha) : "") +
+    ',"content":"' + buf.toString("base64") + '"}';
+  const res = await ghFetch("PUT", ghBase + "/contents/" + repoPath, payload);
   if (!res.ok) throw new Error("GitHub PUT " + repoPath + " failed (" + res.status + ")");
   return (await res.json()).content.sha;
 }

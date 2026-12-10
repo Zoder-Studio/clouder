@@ -18,7 +18,7 @@ storage = "github"
 github_owner = "Zoder-Studio"
 github_repo = "clouder-data"
 github_branch = "main"
-github_max_file_mb = 25
+github_max_file_mb = 8
 
 # Built-in HTTPS, leave empty to serve plain HTTP
 tls_cert = ""
