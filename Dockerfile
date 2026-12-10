@@ -4,6 +4,7 @@ WORKDIR /app
 ENV NODE_ENV=production
 
 COPY server.js config.toml ./
+COPY web ./web
 RUN mkdir -p data && chown node:node data
 
 USER node

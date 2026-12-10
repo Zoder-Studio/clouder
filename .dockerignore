@@ -1,6 +1,5 @@
 .git
 .github
-web
 data
 node_modules
 .env

@@ -2,26 +2,30 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
   <meta name="robots" content="noindex,nofollow">
-  <title>Clouder</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <title>Clouder · Share files and text</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <h1><a href="index.html"><img src="favicon.svg" width="32" height="32" alt="">Clouder</a></h1>
-      <p>Share files or text. No account. Separate links for humans and AI.</p>
-      <nav class="nav">
-        <a href="index.html">Upload</a>
-        <a id="link-stats" href="stats">Stats</a>
-        <a id="link-docs" href="docs">API docs</a>
-      </nav>
-    </header>
+    <header class="topbar" id="topbar"></header>
+
+    <section class="hero">
+      <h1>Share anything.<br><span class="grad">Humans read it. AI reads it cheaper.</span></h1>
+      <p>No account needed. Every upload gets a page for people and a compact plain-text link for AI that saves tokens.</p>
+      <div class="pills">
+        <span>No account</span>
+        <span>AI link saves tokens</span>
+        <span>Optional password</span>
+        <span>Auto-expiring</span>
+      </div>
+    </section>
 
     <main class="card">
-      <div class="tabs">
+      <div class="seg">
         <button id="tab-text" class="on" type="button">Text</button>
         <button id="tab-file" type="button">File</button>
       </div>
@@ -34,29 +38,40 @@
       <div id="pane-file" hidden>
         <label class="drop" id="drop">
           <input type="file" id="file" hidden>
-          <span id="fname">Tap to choose a file</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 16V4m0 0l-4 4m4-4l4 4"/>
+            <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+          </svg>
+          <strong id="fname">Choose a file or drop it here</strong>
+          <span class="small" id="fhint">Humans only</span>
         </label>
       </div>
 
-      <textarea id="prompt" maxlength="1000" placeholder="Prompt for AI (optional): what should an AI do with this?"></textarea>
-      <input id="pw" type="password" maxlength="128" autocomplete="new-password" placeholder="Password (optional, 4 to 128 characters)">
+      <details class="opt">
+        <summary>Options</summary>
+        <div class="in">
+          <textarea id="prompt" maxlength="1000" placeholder="Prompt for AI (optional): what should an AI do with this?"></textarea>
+          <input id="pw" type="password" maxlength="128" autocomplete="new-password" placeholder="Password (optional, 4 to 128 characters)">
+          <select id="expiry" aria-label="Expiry"></select>
+        </div>
+      </details>
 
-      <div class="row">
-        <select id="expiry" aria-label="Expiry">
-          <option value="1">1 hour</option>
-          <option value="24" selected>24 hours</option>
-          <option value="168">7 days</option>
-          <option value="720">30 days</option>
-        </select>
-        <button id="go" class="primary" type="button">Create links</button>
-      </div>
+      <button id="go" class="primary big" type="button">Create links</button>
       <div class="bar"><i id="bar"></i></div>
     </main>
 
     <section id="result" class="card" hidden></section>
+
+    <section class="card">
+      <h2>Need to upload from scripts or AI agents?</h2>
+      <p class="mut">The Clouder API uploads text from code. <strong id="teaser">Rp5.000</strong> for 30 days, no account.</p>
+      <a class="btn" href="/api-access">See the API</a>
+    </section>
+
+    <footer class="foot">Clouder · share files and text without an account</footer>
   </div>
 
-  <div id="toast" role="status"></div>
-  <script src="app.js"></script>
+  <script src="/common.js"></script>
+  <script src="/app.js"></script>
 </body>
 </html>

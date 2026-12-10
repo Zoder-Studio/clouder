@@ -1,7 +1,9 @@
 host = "0.0.0.0"
 port = 3000
 base_url = ""
-trust_proxy = false
+allowed_origins = ""
+# Set to true when running behind Fly.io so client IP and protocol are read correctly
+trust_proxy = true
 data_dir = "data"
 max_file_mb = 50
 max_text_kb = 512
@@ -21,3 +23,14 @@ github_max_file_mb = 25
 # Built-in HTTPS, leave empty to serve plain HTTP
 tls_cert = ""
 tls_key = ""
+
+# API key pricing (keys are issued manually by the admin)
+api_price_idr = 5000
+# true = anyone can upload text through the API without a key (rate limited per IP)
+api_free = true
+api_days = 30
+api_rate_limit_per_hour = 600
+api_max_text_kb = 2048
+
+# Shown on the /api-access page so buyers know where to send payment and ask for a key
+contact = ""

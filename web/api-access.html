@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex,nofollow">
+  <title>API access · Clouder</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar" id="topbar"></header>
+
+    <section class="hero">
+      <h1>Clouder <span class="grad">API</span></h1>
+      <p>Upload text from scripts and AI agents. No account needed.</p>
+    </section>
+
+    <section class="card plan">
+      <div class="price"><span id="price">Free</span> <small id="pricesub">/ <span id="days">30</span> days</small></div>
+      <ul class="ticks">
+        <li>Upload text from code with one HTTP request, no key needed</li>
+        <li><span id="rate">60</span> requests per hour, up to <span id="maxkb">512</span> KB of text each</li>
+        <li>Prompt, password and expiry options on every upload</li>
+        <li>AI links stay free to read for everyone</li>
+        <li>File upload stays on the web page, for humans only</li>
+      </ul>
+      <div id="howto">
+        <h2>How to get a key</h2>
+        <ol class="steps">
+          <li>Send the payment as listed below.</li>
+          <li>Message the admin with the payment proof.</li>
+          <li>You receive your API key within a short time.</li>
+        </ol>
+        <p class="note" id="contact">Contact details are not set yet.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Check a key</h2>
+      <input id="checkkey" type="password" autocomplete="off" placeholder="Paste your API key">
+      <div class="actions">
+        <button id="check" class="primary" type="button">Check status</button>
+      </div>
+      <p id="keystatus" class="mut"></p>
+    </section>
+
+    <section class="card">
+      <h2>Quick start</h2>
+      <pre id="example"></pre>
+    </section>
+
+    <footer class="foot">Clouder · share files and text without an account</footer>
+  </div>
+
+  <script src="/common.js"></script>
+  <script src="/api.js"></script>
+</body>
+</html>
